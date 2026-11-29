@@ -19,7 +19,7 @@ class InMemoryHabitRepository : HabitRepository {
 
     override fun add(name: String) {
         val id = nextId++
-        habits =  habits + Habit(id, name.trim())
+        habits =  habits + Habit(id, name)
     }
 
     override fun toggle(id: Int, date: LocalDate) {
