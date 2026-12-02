@@ -5,13 +5,18 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.example.streakbook.data.AndroidLogger
 import com.example.streakbook.data.AppLogger
+import com.example.streakbook.data.AuthRepository
 import com.example.streakbook.data.Clock
+import com.example.streakbook.data.FirebaseAuthRepository
 import com.example.streakbook.data.HabitRepository
 import com.example.streakbook.data.NetworkQuoteRepository
 import com.example.streakbook.data.QuoteRepository
 import com.example.streakbook.data.SavedHabitRepository
 import com.example.streakbook.data.SystemClock
 import com.example.streakbook.data.habitStore
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -42,6 +47,9 @@ object AppModule {
 
     @Provides @Singleton
     fun provideAppScope(): CoroutineScope = CoroutineScope(SupervisorJob())
+
+    @Provides @Singleton
+    fun provideFirebaseAuth(): FirebaseAuth = Firebase.auth
 }
 
 @Module
@@ -51,4 +59,5 @@ abstract class BindingsModule {
     @Binds abstract fun bindQuoteRepository(impl: NetworkQuoteRepository): QuoteRepository
     @Binds abstract fun bindHabitRepository(impl: SavedHabitRepository): HabitRepository
     @Binds abstract fun bindAppLogger(impl: AndroidLogger): AppLogger
+    @Binds abstract fun bindAuthRepository(impl: FirebaseAuthRepository): AuthRepository
 }
